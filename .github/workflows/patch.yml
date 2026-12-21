@@ -1,0 +1,28 @@
+name: Patch SystemDLC
+
+on:
+  workflow_dispatch:
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Patch jar
+        run: |
+          JAR=$(ls *.jar | head -n 1)
+          echo "Patching $JAR"
+          mkdir work
+          cd work
+          unzip "../$JAR"
+          sed -i 's/"minecraft": "=1.21.4"/"minecraft": ">=1.21.4"/' fabric.mod.json
+          zip -r ../systemdlc-ported.jar .
+          cd ..
+
+      - name: Upload patched jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: patched-jar
+          path: systemdlc-ported.jar
