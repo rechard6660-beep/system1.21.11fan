@@ -17,16 +17,17 @@ jobs:
           java-version: '21'
 
       - name: Download CFR
-        run: |
-          wget -O cfr.jar https://www.benf.org/other/cfr/cfr-0.152.jar
+        run: wget -O cfr.jar https://www.benf.org/other/cfr/cfr-0.152.jar
 
       - name: Decompile jar
         run: |
-          JAR=$(ls *.jar | head -n 1)
+          JAR="systemdlc-recovered-1.0.0 (1).jar"
           echo "Decompiling $JAR"
+          rm -rf decompiled
+          mkdir -p decompiled
           java -jar cfr.jar "$JAR" --outputdir decompiled
           echo "--- LIST ---"
-          find decompiled -type f | head -n 50
+          find decompiled -type f | head -n 100
 
       - name: Upload decompiled sources
         uses: actions/upload-artifact@v4
